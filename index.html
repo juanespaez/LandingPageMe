@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juan Esteban Paez Gil - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --background-dark: #0A1426; /* Slightly lighter dark background */
+            --accent-blue: #00D4FF; /* Electric blue */
+            --accent-mint: #00FFB2; /* Acid mint */
+            --accent-violet: #7B61FF; /* Violet for nodes */
+            --text-light: #E0E6ED;
+            --text-medium: #AAB7C4;
+            --gradient-start: #00D4FF;
+            --gradient-end: #7B61FF;
+            --card-bg: rgba(10, 20, 40, 0.7); /* Slightly lighter card background */
+            --border-color: rgba(0, 212, 255, 0.3);
+            --font-display: 'Orbitron', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-light);
+            background: var(--background-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Neural Architecture Background */
+        .background-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            perspective: 1000px;
+            background: radial-gradient(circle at center, rgba(10, 20, 40, 0.8) 0%, rgba(5, 8, 16, 1) 100%);
+        }
+
+        .grid-plane {
+            position: absolute;
+            width: 1000vw;
+            height: 1000vw;
+            background-image: linear-gradient(0deg, transparent 90%, var(--accent-blue) 100%),
+                              linear-gradient(90deg, transparent 90%, var(--accent-blue) 100%);
+            background-size: 50px 50px;
+            transform-style: preserve-3d;
+            transform: rotateX(80deg) translateZ(-500px);
+            opacity: 0.1;
+        }
+
+        .node-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            transform-style: preserve-3d;
+        }
+
+        .node {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, var(--accent-violet) 0%, rgba(123, 97, 255, 0) 70%);
+            border-radius: 2px; /* Square nodes */
+            opacity: 0.6;
+            box-shadow: 0 0 8px var(--accent-violet);
+            transform-style: preserve-3d;
+            animation: nodePulse 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes nodePulse {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .connection {
+            position: absolute;
+            background: linear-gradient(to right, rgba(0,212,255,0.05), var(--accent-mint), rgba(0,212,255,0.05));
+            opacity: 0.2;
+            height: 1px;
+            transform-origin: center left;
+        }
+
+        /* Header & Navbar */
+        .header {
+            position: fixed;
+            width: 100%;
+            padding: 1.5rem 0;
+            background: rgba(10, 20, 40, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background: var(--accent-mint);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-mint);
+        }
+
+        .lang-switcher button {
+            background: none;
+            border: none;
+            color: var(--text-medium);
+            font-size: 1rem;
+            font-family: var(--font-body);
+            cursor: pointer;
+            padding: 0.5rem 0.8rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switcher button.active,
+        .lang-switcher button:hover {
+            background: var(--accent-blue);
+            color: var(--background-dark);
+            box-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding-top: 80px; /* Adjust for fixed header */
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-mint));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-medium);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: var(--font-body);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-mint));
+            color: var(--background-dark);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-blue);
+            color: var(--background-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 8rem 0;
+            position: relative;
+            z-index: 10;
+            margin-top: 50px; /* Space between sections */
+        }
+
+        .section-heading {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--accent-mint);
+            position: relative;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -15px;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent-blue);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            color: var(--accent-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 2rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.2);
+            border-color: var(--accent-mint);
+        }
+
+        .skill-card i {
+            font-size: 3.5rem;
+            color: var(--accent-mint);
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover i {
+            transform: scale(1.1);
+        }
+
+        .skill-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .project-content p {
+            font-size: 1rem;
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-links a {
+            color: var(--accent-mint);
+            text-decoration: none;
+            margin-right: 1.5rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .project-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Experience & Education Section */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-mint));
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 2rem;
+            position: relative;
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 3rem;
+            width: 45%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background-color: var(--accent-mint);
+            border: 4px solid var(--accent-blue);
+            top: 2.5rem;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item.left {
+            left: 0;
+        }
+
+        .timeline-item.right {
+            left: 55%;
+        }
+
+        .timeline-item.left::after {
+            right: -60px;
+        }
+
+        .timeline-item.right::after {
+            left: -60px;
+        }
+
+        .timeline-item h4 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--accent-mint);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            font-size: 1rem;
+            color: var(--text-medium);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item small {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Languages Section */
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .language-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .language-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.2);
+            border-color: var(--accent-mint);
+        }
+
+        .language-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 0.8rem;
+        }
+
+        .language-card p {
+            font-size: 1rem;
+            color: var(--text-medium);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-info h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--accent-mint);
+            margin-bottom: 2rem;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-medium);
+        }
+
+        .contact-info a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--accent-mint);
+        }
+
+        .social-links {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-form h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--accent-blue);
+            margin-bottom: 2rem;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-mint);
+            box-shadow: 0 0 10px rgba(0, 255, 178, 0.3);
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form button[type="submit"] {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-mint));
+            color: var(--background-dark);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: var(--font-display);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .contact-form button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.6);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            margin-top: 5rem;
+            color: var(--text-medium);
+            font-size: 0.9rem;
+        }
+
+        .footer p {
+            margin-bottom: 1rem;
+        }
+
+        .footer .social-links a {
+            font-size: 1.5rem;
+            color: var(--text-medium);
+        }
+
+        .footer .social-links a:hover {
+            color: var(--accent-mint);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero h1 span {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-content, .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 18px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 3rem;
+                padding-right: 1rem;
+                left: 0;
+            }
+
+            .timeline-item.right::after,
+            .timeline-item.left::after {
+                left: 1px;
+                right: auto;
+            }
+
+            .timeline-item.left {
+                margin-left: 0;
+            }
+
+            .timeline-item.right {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero h1 span {
+                font-size: 1.5rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .btn {
+                width: 80%;
+                margin: 0 auto;
+            }
+            .section-heading {
+                font-size: 2.5rem;
+            }
+            .skills-grid, .projects-grid, .languages-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+            .skill-card {
+                padding: 1.5rem 0.5rem;
+                min-height: 150px;
+            }
+            .skill-card i {
+                font-size: 2.5rem;
+            }
+            .skill-card h4 {
+                font-size: 1rem;
+            }
+            .project-card {
+                margin: 0 auto;
+                max-width: 350px;
+            }
+            .contact-info, .contact-form {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-3d">
+        <div class="grid-plane"></div>
+        <div class="node-container"></div>
+    </div>
+
+    <header class="header">
+        <div class="navbar container">
+            <a href="#" class="logo">Juan Paez Gil</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about" data-en="About" data-es="Acerca de">About</a></li>
+                    <li><a href="#skills" data-en="Skills" data-es="Habilidades">Skills</a></li>
+                    <li><a href="#projects" data-en="Projects" data-es="Proyectos">Projects</a></li>
+                    <li><a href="#experience" data-en="Experience" data-es="Experiencia">Experience</a></li>
+                    <li><a href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="lang-switcher">
+                <button id="lang-en" class="active">EN</button>
+                <button id="lang-es">ES</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero-content" data-lang-section="hero">
+                <h1 data-en-main="Juan Esteban Paez Gil" data-es-main="Juan Esteban Paez Gil">Juan Esteban Paez Gil <span data-en="AI & Software Architect" data-es="Arquitecto de IA y Software">AI & Software Architect</span></h1>
+                <p data-en="Bridging complex software architecture with intelligent AI solutions to build the future." data-es="Conectando la arquitectura de software compleja con soluciones inteligentes de IA para construir el futuro.">Bridging complex software architecture with intelligent AI solutions to build the future.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary" data-en="Download CV" data-es="Descargar CV">Download CV</a>
+                    <a href="#contact" class="btn btn-secondary" data-en="Contact Me" data-es="Contáctame">Contact Me</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <div class="container" data-lang-section="about">
+                <h2 class="section-heading" data-en="About Me" data-es="Acerca de Mí">About Me</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3 data-en="A Bridge Between Architecture and AI" data-es="Un Puente entre Arquitectura y la IA">A Bridge Between Architecture and AI</h3>
+                        <p data-en="I'm Juan Esteban Paez Gil, a junior developer from Medellín, Colombia, with a passion for crafting robust software systems and implementing cutting-edge artificial intelligence solutions. My academic journey at Universidad Pontificia Bolivariana in Data Science Engineering has equipped me with a unique perspective, allowing me to approach complex problems with both architectural precision and data-driven insights." data-es="Soy Juan Esteban Paez Gil, un desarrollador junior de Medellín, Colombia, con pasión por construir sistemas de software robustos e implementar soluciones de inteligencia artificial de vanguardia. Mi trayectoria académica en Ingeniería de Ciencia de Datos en la Universidad Pontificia Bolivariana me ha dotado de una perspectiva única, permitiéndome abordar problemas complejos con precisión arquitectónica y conocimientos basados en datos.">
+                            I'm Juan Esteban Paez Gil, a junior developer from Medellín, Colombia, with a passion for crafting robust software systems and implementing cutting-edge artificial intelligence solutions. My academic journey at Universidad Pontificia Bolivariana in Data Science Engineering has equipped me with a unique perspective, allowing me to approach complex problems with both architectural precision and data-driven insights.
+                        </p>
+                        <p data-en="My engineering identity is deeply rooted in Clean Architecture, Domain-Driven Design (DDD), and SOLID principles. I believe in creating structured, explainable, and maintainable code. Whether it's designing intricate backend services or developing advanced machine learning models, my goal is always to deliver solutions that are not just functional, but intelligently crafted and architecturally sound." data-es="Mi identidad como ingeniero está profundamente arraigada en la Arquitectura Limpia, el Diseño Guiado por Dominio (DDD) y los principios SOLID. Creo en la creación de código estructurado, explicable y mantenible. Ya sea diseñando servicios backend complejos o desarrollando modelos avanzados de aprendizaje automático, mi objetivo siempre es ofrecer soluciones que no solo sean funcionales, sino también elaboradas de forma inteligente y arquitectónicamente sólidas.">
+                            My engineering identity is deeply rooted in Clean Architecture, Domain-Driven Design (DDD), and SOLID principles. I believe in creating structured, explainable, and maintainable code. Whether it's designing intricate backend services or developing advanced machine learning models, my goal is always to deliver solutions that are not just functional, but intelligently crafted and architecturally sound.
+                        </p>
+                        <p data-en="Fluent in Spanish, English, and French, I thrive in diverse environments and am eager to contribute to innovative projects, whether remotely, locally in Medellín, or through freelance collaborations." data-es="Dominio del español, inglés y francés, me desenvuelvo en entornos diversos y estoy ansioso por contribuir a proyectos innovadores, ya sea de forma remota, localmente en Medellín o a través de colaboraciones freelance.">
+                            Fluent in Spanish, English, and French, I thrive in diverse environments and am eager to contribute to innovative projects, whether remotely, locally in Medellín, or through freelance collaborations.
+                        </p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Juan Esteban Paez Gil working">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="skills">
+            <div class="container" data-lang-section="skills">
+                <h2 class="section-heading" data-en="Skills & Technologies" data-es="Habilidades y Tecnologías">Skills & Technologies</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <i class="fa-brands fa-python"></i>
+                        <h4>Python</h4>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fa-solid fa-c"></i>
+                        <h4>C# / .NET</h4>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fa-brands fa-js"></i>
+                        <h4>JavaScript / TypeScript</h4>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fa-solid fa-database"></i>
+                        <h4>SQL</h4>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fa-brands fa-react"></i>
+                        <h4>React</h4>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fa-brands fa-aws"></i>
+                        <h4>AWS</h4>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fa-solid fa-brain"></i>
+                        <h4>AI / ML</h4>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fa-solid fa-server"></i>
+                        <h4>Backend Dev</h4>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fa-brands fa-git-alt"></i>
+                        <h4>Git / GitHub</h4>
+                    </div>
+                    <div class="skill-card">
+                        <i class="fa-solid fa-terminal"></i>
+                        <h4>JetBrains IDEs</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <div class="container" data-lang-section="projects">
+                <h2 class="section-heading" data-en="Featured Projects" data-es="Proyectos Destacados">Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <img src="https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Paez Investments IA">
+                        <div class="project-content">
+                            <h3 data-en="Paez Investments IA" data-es="Paez Investments IA">Paez Investments IA</h3>
+                            <p data-en="Autonomous AI inventory system for restaurants, optimizing stock, predicting demand, and reducing waste through intelligent algorithms and real-time data analysis." data-es="Sistema autónomo de inventario con IA para restaurantes, optimizando el stock, prediciendo la demanda y reduciendo el desperdicio mediante algoritmos inteligentes y análisis de datos en tiempo real.">
+                                Autonomous AI inventory system for restaurants, optimizing stock, predicting demand, and reducing waste through intelligent algorithms and real-time data analysis.
+                            </p>
+                            <div class="project-links">
+                                <a href="#" target="_blank" data-en="View Project" data-es="Ver Proyecto">View Project <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Malign Code Detection Service v2">
+                        <div class="project-content">
+                            <h3 data-en="Malign Code Detection Service v2" data-es="Servicio de Detección de Código Maligno v2">Malign Code Detection Service v2</h3>
+                            <p data-en="An advanced SQL injection detector leveraging strategy patterns for dynamic and robust threat identification in web applications." data-es="Un detector avanzado de inyección SQL que utiliza patrones de estrategia para una identificación de amenazas dinámica y robusta en aplicaciones web.">
+                                An advanced SQL injection detector leveraging strategy patterns for dynamic and robust threat identification in web applications.
+                            </p>
+                            <div class="project-links">
+                                <a href="#" target="_blank" data-en="View Project" data-es="Ver Proyecto">View Project <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.pexels.com/photos/3861964/pexels-photo-3861964.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Custom C# Validation Framework">
+                        <div class="project-content">
+                            <h3 data-en="Custom C# Validation Framework" data-es="Framework de Validación C# Personalizado">Custom C# Validation Framework</h3>
+                            <p data-en="A modular, thread-safe, and SOLID-compliant validation framework built in C# for enterprise-grade application development." data-es="Un framework de validación modular, seguro para hilos y compatible con SOLID, construido en C# para el desarrollo de aplicaciones de nivel empresarial.">
+                                A modular, thread-safe, and SOLID-compliant validation framework built in C# for enterprise-grade application development.
+                            </p>
+                            <div class="project-links">
+                                <a href="#" target="_blank" data-en="View Project" data-es="Ver Proyecto">View Project <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.pexels.com/photos/2004161/pexels-photo-2004161.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="AI Virtual Home Assistant">
+                        <div class="project-content">
+                            <h3 data-en="AI Virtual Home Assistant" data-es="Asistente Virtual de Hogar con IA">AI Virtual Home Assistant</h3>
+                            <p data-en="An LLM-powered task automation system via OpenRouter APIs, designed for intelligent home management and personalized assistance." data-es="Un sistema de automatización de tareas impulsado por LLM a través de APIs de OpenRouter, diseñado para la gestión inteligente del hogar y asistencia personalizada.">
+                                An LLM-powered task automation system via OpenRouter APIs, designed for intelligent home management and personalized assistance.
+                            </p>
+                            <div class="project-links">
+                                <a href="#" target="_blank" data-en="View Project" data-es="Ver Proyecto">View Project <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <div class="container" data-lang-section="experience">
+                <h2 class="section-heading" data-en="Experience & Education" data-es="Experiencia y Educación">Experience & Education</h2>
+                <div class="timeline">
+                    <div class="timeline-item left">
+                        <h4 data-en="Data Science Engineering" data-es="Ingeniería de Ciencia de Datos">Data Science Engineering</h4>
+                        <p data-en="Universidad Pontificia Bolivariana" data-es="Universidad Pontificia Bolivariana">Universidad Pontificia Bolivariana</p>
+                        <small data-en="Expected Graduation: 202X" data-es="Graduación Esperada: 202X">Expected Graduation: 202X</small>
+                    </div>
+                    <div class="timeline-item right">
+                        <h4 data-en="Junior AI/ML Developer" data-es="Desarrollador Junior de IA/ML">Junior AI/ML Developer</h4>
+                        <p data-en="Key Milestone 1: Developed and deployed a custom sentiment analysis model, improving accuracy by 15%." data-es="Hito Clave 1: Desarrollé e implementé un modelo personalizado de análisis de sentimientos, mejorando la precisión en un 15%.">Key Milestone 1: Developed and deployed a custom sentiment analysis model, improving accuracy by 15%.</p>
+                        <small data-en="Jan 20XX - Present" data-es="Ene 20XX - Presente">Jan 20XX - Present</small>
+                    </div>
+                    <div class="timeline-item left">
+                        <h4 data-en="Backend Development Intern" data-es="Pasante de Desarrollo Backend">Backend Development Intern</h4>
+                        <p data-en="Key Milestone 2: Contributed to the design and implementation of RESTful APIs for a high-traffic e-commerce platform." data-es="Hito Clave 2: Contribuí al diseño e implementación de APIs RESTful para una plataforma de comercio electrónico de alto tráfico.">Key Milestone 2: Contributed to the design and implementation of RESTful APIs for a high-traffic e-commerce platform.</p>
+                        <small data-en="Aug 20XX - Dec 20XX" data-es="Ago 20XX - Dic 20XX">Aug 20XX - Dec 20XX</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="languages">
+            <div class="container" data-lang-section="languages">
+                <h2 class="section-heading" data-en="Languages" data-es="Idiomas">Languages</h2>
+                <div class="languages-grid">
+                    <div class="language-card">
+                        <h4>Español</h4>
+                        <p data-en="Native" data-es="Nativo">Native</p>
+                    </div>
+                    <div class="language-card">
+                        <h4>English</h4>
+                        <p data-en="IELTS Certified (C1)" data-es="Certificado IELTS (C1)">IELTS Certified (C1)</p>
+                    </div>
+                    <div class="language-card">
+                        <h4>Français</h4>
+                        <p data-en="DELF Certified (B2)" data-es="Certificado DELF (B2)">DELF Certified (B2)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="container" data-lang-section="contact">
+                <h2 class="section-heading" data-en="Get in Touch" data-es="Contáctame">Get in Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3 data-en="Contact Information" data-es="Información de Contacto">Contact Information</h3>
+                        <p><i class="fas fa-envelope"></i> <a href="mailto:juan.esteban.pg@example.com">juan.esteban.pg@example.com</a></p>
+                        <p><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/juanestebanpg" target="_blank">linkedin.com/in/juanestebanpg</a></p>
+                        <p><i class="fab fa-github"></i> <a href="https://github.com/juanestebanpg" target="_blank">github.com/juanestebanpg</a></p>
+                        <div class="social-links">
+                            <a href="https://linkedin.com/in/juanestebanpg" target="_blank"><i class="fab fa-linkedin"></i></a>
+                            <a href="https://github.com/juanestebanpg" target="_blank"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3 data-en="Send a Message" data-es="Envía un Mensaje">Send a Message</h3>
+                        <form>
+                            <label for="name" data-en="Name" data-es="Nombre">Name</label>
+                            <input type="text" id="name" name="name" required data-en-placeholder="Your Name" data-es-placeholder="Tu Nombre">
+
+                            <label for="email" data-en="Email" data-es="Correo Electrónico">Email</label>
+                            <input type="email" id="email" name="email" required data-en-placeholder="Your Email" data-es-placeholder="Tu Correo">
+
+                            <label for="message" data-en="Message" data-es="Mensaje">Message</label>
+                            <textarea id="message" name="message" required data-en-placeholder="Your Message" data-es-placeholder="Tu Mensaje"></textarea>
+
+                            <button type="submit" data-en="Send Message" data-es="Enviar Mensaje">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p data-en="&copy; 2026 Juan Esteban Paez Gil. All rights reserved." data-es="&copy; 2026 Juan Esteban Paez Gil. Todos los derechos reservados.">&copy; 2026 Juan Esteban Paez Gil. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://linkedin.com/in/juanestebanpg" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/juanestebanpg" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script>
+        // Language Switcher
+        const langEnBtn = document.getElementById('lang-en');
+        const langEsBtn = document.getElementById('lang-es');
+        let currentLang = 'en';
+
+        function updateContent() {
+            document.querySelectorAll('[data-lang-section]').forEach(section => {
+                const sectionId = section.id;
+                // Update section heading
+                const heading = section.querySelector('.section-heading');
+                if (heading) {
+                    heading.textContent = heading.dataset[`${currentLang}`];
+                }
+
+                // Update hero specific content
+                if (sectionId === 'hero') {
+                    const mainTitle = section.querySelector('h1');
+                    const spanTitle = section.querySelector('h1 span');
+                    const pitch = section.querySelector('p');
+                    const cvBtn = section.querySelector('.btn-primary');
+                    const contactBtn = section.querySelector('.btn-secondary');
+
+                    if (mainTitle) mainTitle.firstChild.nodeValue = mainTitle.dataset[`${currentLang}-main`] + ' ';
+                    if (spanTitle) spanTitle.textContent = spanTitle.dataset[currentLang];
+                    if (pitch) pitch.textContent = pitch.dataset[currentLang];
+                    if (cvBtn) cvBtn.textContent = cvBtn.dataset[currentLang];
+                    if (contactBtn) contactBtn.textContent = contactBtn.dataset[currentLang];
+                }
+
+                // Update about section
+                if (sectionId === 'about') {
+                    const h3s = section.querySelectorAll('.about-text h3');
+                    const ps = section.querySelectorAll('.about-text p');
+                    if (h3s[0]) h3s[0].textContent = h3s[0].dataset[currentLang];
+                    if (ps[0]) ps[0].textContent = ps[0].dataset[currentLang];
+                    if (ps[1]) ps[1].textContent = ps[1].dataset[currentLang];
+                    if (ps[2]) ps[2].textContent = ps[2].dataset[currentLang];
+                }
+
+                // Update project cards
+                if (sectionId === 'projects') {
+                    section.querySelectorAll('.project-card').forEach(card => {
+                        const h3 = card.querySelector('h3');
+                        const p = card.querySelector('p');
+                        const link = card.querySelector('.project-links a');
+                        if (h3) h3.textContent = h3.dataset[currentLang];
+                        if (p) p.textContent = p.dataset[currentLang];
+                        if (link) link.firstChild.nodeValue = link.dataset[currentLang] + ' ';
+                    });
+                }
+
+                // Update experience/education timeline
+                if (sectionId === 'experience') {
+                    section.querySelectorAll('.timeline-item').forEach(item => {
+                        const h4 = item.querySelector('h4');
+                        const p = item.querySelector('p');
+                        const small = item.querySelector('small');
+                        if (h4) h4.textContent = h4.dataset[currentLang];
+                        if (p) p.textContent = p.dataset[currentLang];
+                        if (small) small.textContent = small.dataset[currentLang];
+                    });
+                }
+
+                // Update languages section
+                if (sectionId === 'languages') {
+                    section.querySelectorAll('.language-card').forEach(card => {
+                        const p = card.querySelector('p');
+                        if (p) p.textContent = p.dataset[currentLang];
+                    });
+                }
+
+                // Update contact section
+                if (sectionId === 'contact') {
+                    const contactInfoH3 = section.querySelector('.contact-info h3');
+                    const contactFormH3 = section.querySelector('.contact-form h3');
+                    const nameLabel = section.querySelector('label[for="name"]');
+                    const emailLabel = section.querySelector('label[for="email"]');
+                    const messageLabel = section.querySelector('label[for="message"]');
+                    const nameInput = section.querySelector('#name');
+                    const emailInput = section.querySelector('#email');
+                    const messageTextarea = section.querySelector('#message');
+                    const submitBtn = section.querySelector('.contact-form button[type="submit"]');
+
+                    if (contactInfoH3) contactInfoH3.textContent = contactInfoH3.dataset[currentLang];
+                    if (contactFormH3) contactFormH3.textContent = contactFormH3.dataset[currentLang];
+                    if (nameLabel) nameLabel.textContent = nameLabel.dataset[currentLang];
+                    if (emailLabel) emailLabel.textContent = emailLabel.dataset[currentLang];
+                    if (messageLabel) messageLabel.textContent = messageLabel.dataset[currentLang];
+                    if (nameInput) nameInput.placeholder = nameInput.dataset[`${currentLang}-placeholder`];
+                    if (emailInput) emailInput.placeholder = emailInput.dataset[`${currentLang}-placeholder`];
+                    if (messageTextarea) messageTextarea.placeholder = messageTextarea.dataset[`${currentLang}-placeholder`];
+                    if (submitBtn) submitBtn.textContent = submitBtn.dataset[currentLang];
+                }
+            });
+
+            // Update navbar links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.textContent = link.dataset[currentLang];
+            });
+
+            // Update footer
+            const footerText = document.querySelector('.footer p');
+            if (footerText) {
+                footerText.textContent = footerText.dataset[currentLang];
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            langEnBtn.classList.remove('active');
+            langEsBtn.classList.remove('active');
+            document.getElementById(`lang-${lang}`).classList.add('active');
+            updateContent();
+        }
+
+        langEnBtn.addEventListener('click', () => setLanguage('en'));
+        langEsBtn.addEventListener('click', () => setLanguage('es'));
+
+        // Initialize content on load
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage('en'); // Default to English
+            initBackgroundAnimation();
+        });
+
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Neural Architecture Background Animation
+        const gridPlane = document.querySelector('.grid-plane');
+        const nodeContainer = document.querySelector('.node-container');
+        const numNodes = 50; // Reduced node count for performance
+        const nodes = [];
+
+        function initBackgroundAnimation() {
+            // Create Nodes
+            for (let i = 0; i < numNodes; i++) {
+                const node = document.createElement('div');
+                node.classList.add('node');
+                nodeContainer.appendChild(node);
+                nodes.push(node);
+
+                gsap.set(node, {
+                    x: gsap.utils.random(-window.innerWidth / 2, window.innerWidth / 2),
+                    y: gsap.utils.random(-window.innerHeight / 2, window.innerHeight / 2),
+                    z: gsap.utils.random(-500, 500),
+                    rotationX: gsap.utils.random(0, 360),
+                    rotationY: gsap.utils.random(0, 360),
+                    scale: gsap.utils.random(0.5, 1.5)
+                });
+
+                // Subtle continuous drift and rotation for nodes
+                gsap.to(node, {
+                    x: '+=random(-100, 100)',
+                    y: '+=random(-100, 100)',
+                    z: '+=random(-100, 100)',
+                    rotationX: '+=random(-90, 90)',
+                    rotationY: '+=random(-90, 90)',
+                    duration: gsap.utils.random(10, 20),
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut'
+                });
+            }
+
+            // Scroll-driven Grid Movement (simplified)
+            gsap.to(gridPlane, {
+                z: 0, // Move grid towards camera
+                scrollTrigger: {
+                    trigger: 'body',
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 1,
+                }
+            });
+
+            // Parallax for nodes based on scroll
+            gsap.to(nodeContainer, {
+                yPercent: -10, // Move nodes slightly up with scroll
+                scrollTrigger: {
+                    trigger: 'body',
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 0.5,
+                }
+            });
+
+            // Initial node and connection animation
+            gsap.from(nodes, {
+                opacity: 0,
+                scale: 0,
+                duration: 2,
+                ease: "power3.out",
+                stagger: 0.05,
+                delay: 0.5
+            });
+        }
+
+    </script>
+</body>
+</html>
